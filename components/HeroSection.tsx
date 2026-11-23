@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, Mail, MapPin, Sparkles, Terminal, Code2 } from "lucide-react";
 import FloatingToolBadge from "./FloatingToolBadge";
+import { JavaScriptLogo, FigmaLogo, LaravelLogo, PhpLogo, UiUxLogo, WebDevLogo } from "./ToolLogos";
 
 export default function HeroSection() {
   return (
@@ -100,36 +101,42 @@ export default function HeroSection() {
             {/* Floating Software Labels positioned around the portrait */}
             <FloatingToolBadge
               label="JavaScript"
+              icon={<JavaScriptLogo className="w-3.5 h-3.5" />}
               className="-top-2 left-4 md:left-2"
               animationClass="animate-float-1"
               rotation="-rotate-3"
             />
             <FloatingToolBadge
               label="Figma"
+              icon={<FigmaLogo className="w-3 h-3.5" />}
               className="top-12 -right-2 md:right-4"
               animationClass="animate-float-2"
               rotation="rotate-6"
             />
             <FloatingToolBadge
-              label="VS Code"
+              label="Laravel"
+              icon={<LaravelLogo className="w-3.5 h-3.5" />}
               className="bottom-28 -left-3 md:left-2"
               animationClass="animate-float-3"
               rotation="rotate-3"
             />
             <FloatingToolBadge
               label="PHP"
+              icon={<PhpLogo className="w-4 h-3" />}
               className="bottom-10 right-4 md:right-8"
               animationClass="animate-float-4"
               rotation="-rotate-4"
             />
             <FloatingToolBadge
               label="UI / UX"
+              icon={<UiUxLogo className="w-3.5 h-3.5" />}
               className="top-1/2 -right-4 hidden sm:flex"
               animationClass="animate-float-1"
               rotation="-rotate-2"
             />
             <FloatingToolBadge
               label="Web Development"
+              icon={<WebDevLogo className="w-3.5 h-3.5" />}
               className="-bottom-4 left-1/4 hidden sm:flex"
               animationClass="animate-float-2"
               rotation="rotate-2"
@@ -145,12 +152,6 @@ export default function HeroSection() {
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
                   <div className="w-64 h-64 rounded-full border border-[#42C8E5] animate-ping" style={{ animationDuration: "8s" }} />
                   <div className="w-48 h-48 rounded-full border border-[#00A6B8]" />
-                </div>
-
-                {/* Top Badge on Portrait */}
-                <div className="relative z-10 w-full flex items-center justify-between text-[11px] font-mono text-[#83D8E8] bg-[#031E2C]/70 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/10">
-                  <span className="tracking-wider">SAPARUDIN BUHORI</span>
-                  <span className="text-[#42C8E5]">S.Kom</span>
                 </div>
 
                 {/* Center Portrait with Glowing Border */}

@@ -58,18 +58,6 @@ export default function Navbar() {
               : "bg-[#031E2C]/60 backdrop-blur-sm border-white/5"
           }`}
         >
-          {/* Logo */}
-          <Link
-            href="#hero"
-            onClick={(e) => handleLinkClick(e, "#hero")}
-            className="group flex items-center gap-1.5 text-lg font-semibold tracking-tight text-[#F5F7FA] transition-colors focus-visible:ring-2 focus-visible:ring-[#42C8E5] focus-visible:outline-none rounded-md"
-          >
-            <span className="font-mono text-[#42C8E5]">&lt;</span>
-            <span className="group-hover:text-white transition-colors">S.Buhori</span>
-            <span className="font-mono text-[#42C8E5]">/&gt;</span>
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#42C8E5] ml-0.5 animate-pulse" />
-          </Link>
-
           {/* Desktop Nav Items */}
           <div className="hidden md:flex items-center gap-1 lg:gap-2">
             {NAV_LINKS.map((link) => {
@@ -107,7 +95,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-[#B4C4CE] hover:text-white hover:bg-white/5 transition-colors focus-visible:ring-2 focus-visible:ring-[#42C8E5] focus-visible:outline-none"
+            className="md:hidden ml-auto p-2 rounded-xl text-[#B4C4CE] hover:text-white hover:bg-white/5 transition-colors focus-visible:ring-2 focus-visible:ring-[#42C8E5] focus-visible:outline-none"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
           >
