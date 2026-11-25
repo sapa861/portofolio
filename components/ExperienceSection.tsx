@@ -1,4 +1,5 @@
-import { Briefcase, Calendar, MapPin, CheckCircle } from "lucide-react";
+import Image from "next/image";
+import { Briefcase, Calendar, MapPin, CheckCircle, ExternalLink } from "lucide-react";
 
 interface ExperienceItem {
   id: string;
@@ -9,6 +10,16 @@ interface ExperienceItem {
   description: string;
   responsibilities?: string[];
   isCurrent?: boolean;
+  mapUrl?: string;
+  mapEmbedUrl?: string;
+  mediaHeading?: string;
+  photo?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    priority?: boolean;
+  };
 }
 
 const EXPERIENCES: ExperienceItem[] = [
@@ -19,6 +30,15 @@ const EXPERIENCES: ExperienceItem[] = [
     period: "July 2023 – Present",
     location: "Tasikmalaya, Indonesia",
     isCurrent: true,
+    mapUrl: "https://maps.app.goo.gl/3YB6hDKRcSKBJGNh6",
+    mapEmbedUrl: "https://maps.google.com/maps?q=-7.317325,108.1376674&z=17&output=embed",
+    mediaHeading: "Lokasi & Gedung Sekolah:",
+    photo: {
+      src: "/smk-riyadlut-tauhid.png",
+      alt: "Foto gedung SMK Riyadlut Tauhid di Tasikmalaya",
+      width: 994,
+      height: 437,
+    },
     description:
       "Mengajar dan membimbing siswa dalam bidang Rekayasa Perangkat Lunak, khususnya pada materi pemrograman dasar, pengembangan web, basis data, dan teknologi informasi.",
     responsibilities: [
@@ -39,6 +59,15 @@ const EXPERIENCES: ExperienceItem[] = [
     period: "July 2022 – Present",
     location: "Bogor, Indonesia",
     isCurrent: true,
+    mapUrl: "https://maps.app.goo.gl/hupKm37FAHALS22j8",
+    mapEmbedUrl: "https://maps.google.com/maps?q=-6.4919235,106.8453483&z=17&output=embed",
+    mediaHeading: "Lokasi & Gedung:",
+    photo: {
+      src: "/linxbrain-indonesia.png",
+      alt: "Foto gedung Linxbrain Indonesia di Bogor",
+      width: 1086,
+      height: 435,
+    },
     description:
       "Pernah berperan sebagai copasilitator Linxbrain Indonesia dalam kegiatan di Bogor.",
   },
@@ -48,6 +77,16 @@ const EXPERIENCES: ExperienceItem[] = [
     organization: "SMK Galunggung",
     period: "August 2022 – Present",
     isCurrent: true,
+    mapUrl: "https://maps.app.goo.gl/PkAXyMfXo71PMWou6",
+    mapEmbedUrl: "https://maps.google.com/maps?q=-7.3439093,108.2124508&z=17&output=embed",
+    mediaHeading: "Lokasi & Gedung Sekolah:",
+    photo: {
+      src: "/smk-galunggung-gedung.png",
+      alt: "Foto gedung SMK Galunggung",
+      width: 1181,
+      height: 445,
+      priority: true,
+    },
     description: "Pengalaman sebagai asisten laboratorium komputer.",
   },
 ];
@@ -95,10 +134,22 @@ export default function ExperienceSection() {
                       {exp.organization}
                     </span>
                     {exp.location && (
-                      <span className="inline-flex items-center gap-1 text-xs text-[#7D929F]">
-                        <MapPin className="w-3 h-3 text-[#7D929F]" />
-                        {exp.location}
-                      </span>
+                      exp.mapUrl ? (
+                        <a
+                          href={exp.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-[#7D929F] hover:text-[#42C8E5] transition-colors"
+                        >
+                          <MapPin className="w-3 h-3 text-[#42C8E5]" />
+                          {exp.location}
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-xs text-[#7D929F]">
+                          <MapPin className="w-3 h-3 text-[#7D929F]" />
+                          {exp.location}
+                        </span>
+                      )
                     )}
                   </div>
 
@@ -133,6 +184,57 @@ export default function ExperienceSection() {
                         </li>
                       ))}
                     </ul>
+                  </div>
+                )}
+
+                {/* Location & Building Photo */}
+                {(exp.photo || exp.mapEmbedUrl) && (
+                  <div className="mt-5 pt-5 border-t border-white/10">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-[#83D8E8] mb-3 flex items-center gap-2 font-semibold">
+                      <MapPin className="w-3.5 h-3.5 text-[#42C8E5]" />
+                      {exp.mediaHeading ?? "Lokasi & Gedung:"}
+                    </h4>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {exp.photo && (
+                        <div className="rounded-xl overflow-hidden border border-white/10 bg-[#082A38]">
+                          <Image
+                            src={exp.photo.src}
+                            alt={exp.photo.alt}
+                            width={exp.photo.width}
+                            height={exp.photo.height}
+                            priority={exp.photo.priority}
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="block w-full h-auto object-cover"
+                          />
+                          <p className="px-3 py-2 text-[11px] font-mono text-[#7D929F] border-t border-white/5">
+                            Gedung {exp.organization}
+                          </p>
+                        </div>
+                      )}
+
+                      {exp.mapEmbedUrl && exp.mapUrl && (
+                        <div className="flex flex-col rounded-xl overflow-hidden border border-white/10 bg-[#082A38]">
+                          <iframe
+                            title={`Peta lokasi ${exp.organization}`}
+                            src={exp.mapEmbedUrl}
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            className="w-full h-full min-h-[190px] md:min-h-[210px]"
+                            style={{ border: 0 }}
+                          />
+                          <a
+                            href={exp.mapUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3 py-2.5 text-[11px] font-mono font-semibold text-[#83D8E8] hover:text-[#42C8E5] bg-[#031E2C] border-t border-white/5 transition-colors"
+                          >
+                            Buka di Google Maps
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )}
 
