@@ -24,6 +24,35 @@ interface ExperienceItem {
 
 const EXPERIENCES: ExperienceItem[] = [
   {
+    id: "smk-it-al-hidayah",
+    role: "Guru Produktif Rekayasa Perangkat Lunak (RPL)",
+    organization: "SMK IT Al-Hidayah",
+    period: "July 2026 – Present",
+    location: "Bandung Barat, Indonesia",
+    isCurrent: true,
+    mapUrl: "https://maps.app.goo.gl/fKxtHZSNrpXiV45f8",
+    mapEmbedUrl: "https://maps.google.com/maps?q=-7.0144571,107.2843688&z=17&output=embed",
+    mediaHeading: "Lokasi & Gedung Sekolah:",
+    photo: {
+      src: "/smkalhidayah2.PNG",
+      alt: "Foto gedung SMK IT Al-Hidayah di Bandung Barat",
+      width: 286,
+      height: 201,
+    },
+    description:
+      "Mengajar dan membimbing siswa dalam bidang Rekayasa Perangkat Lunak, khususnya pada materi pemrograman dasar, pengembangan web, basis data, dan teknologi informasi.",
+    responsibilities: [
+      "Menyusun modul, materi, dan perangkat pembelajaran.",
+      "Mengajar pemrograman dasar.",
+      "Mengajar HTML, CSS, dan JavaScript.",
+      "Mengenalkan konsep basis data.",
+      "Membimbing praktik pembuatan aplikasi dan website.",
+      "Melakukan penilaian hasil belajar.",
+      "Membantu siswa mengembangkan kemampuan berpikir logis dan problem solving.",
+      "Mengintegrasikan teknologi digital dalam proses pembelajaran.",
+    ],
+  },
+  {
     id: "smk-riyadlut-tauhid",
     role: "Guru Produktif Rekayasa Perangkat Lunak (RPL)",
     organization: "SMK Riyadlut Tauhid",
@@ -197,15 +226,15 @@ export default function ExperienceSection() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {exp.photo && (
-                        <div className="rounded-xl overflow-hidden border border-white/10 bg-[#082A38]">
+                        <div className="rounded-xl overflow-hidden border border-white/10 bg-[#082A38] max-w-sm w-full">
                           <Image
                             src={exp.photo.src}
                             alt={exp.photo.alt}
                             width={exp.photo.width}
                             height={exp.photo.height}
                             priority={exp.photo.priority}
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                            className="block w-full h-auto object-cover"
+                            sizes="(max-width: 768px) 100vw, 384px"
+                            className="block w-full h-48 sm:h-52 object-cover"
                           />
                           <p className="px-3 py-2 text-[11px] font-mono text-[#7D929F] border-t border-white/5">
                             Gedung {exp.organization}
