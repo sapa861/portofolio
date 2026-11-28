@@ -1,14 +1,8 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowUp, Mail } from "lucide-react";
-import { LinkedInIcon, InstagramIcon } from "./SocialIcons";
+import { Mail } from "lucide-react";
+import { LinkedInIcon, InstagramIcon, GitHubIcon } from "./SocialIcons";
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <footer className="relative border-t border-white/10 bg-[#001E2C] py-12 text-sm text-[#7D929F]">
       <div className="w-[92%] max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
@@ -49,8 +43,17 @@ export default function Footer() {
           </Link>
         </div>
 
-        {/* Socials & Back to Top */}
-        <div className="flex items-center gap-4">
+        {/* Socials: GitHub -> LinkedIn -> Instagram -> Email */}
+        <div className="flex items-center gap-3">
+          <a
+            href="https://github.com/sapa861"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub Profile"
+            className="p-2 rounded-lg bg-[#082A38] text-[#B4C4CE] hover:text-[#42C8E5] border border-white/5 transition-colors focus-visible:ring-2 focus-visible:ring-[#42C8E5] focus-visible:outline-none"
+          >
+            <GitHubIcon className="w-4 h-4" />
+          </a>
           <a
             href="https://www.linkedin.com/in/saparudin-buhori-6248841a3"
             target="_blank"
@@ -76,15 +79,6 @@ export default function Footer() {
           >
             <Mail className="w-4 h-4" />
           </a>
-          
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            className="p-2 rounded-lg bg-[#00A6B8]/20 text-[#42C8E5] hover:bg-[#42C8E5] hover:text-[#031E2C] border border-[#42C8E5]/30 transition-all focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none cursor-pointer"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </button>
         </div>
 
       </div>

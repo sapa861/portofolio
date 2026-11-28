@@ -2,13 +2,7 @@ import {
   Layout, 
   Database, 
   Wrench, 
-  Palette, 
-  Code, 
-  Terminal, 
-  GitBranch, 
-  Layers, 
-  MonitorCheck, 
-  Workflow 
+  Palette
 } from "lucide-react";
 
 interface SkillCategory {
@@ -21,42 +15,49 @@ interface SkillCategory {
 const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Front-End Development",
-    description: "Membangun tampilan web yang responsif, semantik, dan interaktif.",
+    description: "Membangun tampilan web yang responsif, modern, semantik, dan interaktif.",
     icon: Layout,
     skills: [
       { name: "HTML" },
       { name: "CSS" },
       { name: "JavaScript" },
-      { name: "Responsive Web Design" },
+      { name: "Tailwind CSS" },
+      { name: "React" },
+      { name: "Next.js" },
       { name: "Bootstrap" },
+      { name: "Responsive Web Design" },
     ],
   },
   {
     title: "Back-End & Database",
-    description: "Pengelolaan alur data dan logika server-side untuk aplikasi web.",
+    description: "Pengelolaan alur data, framework server-side, dan arsitektur database.",
     icon: Database,
     skills: [
       { name: "PHP" },
+      { name: "Laravel" },
       { name: "MySQL" },
       { name: "Basic Database Management" },
     ],
   },
   {
     title: "Tools & Environment",
-    description: "Perangkat kerja esensial untuk produktivitas pengembangan dan kolaborasi.",
+    description: "Perangkat kerja esensial untuk produktivitas pengembangan, AI workflow, dan kolaborasi.",
     icon: Wrench,
     skills: [
       { name: "Visual Studio Code" },
       { name: "Git" },
       { name: "GitHub" },
+      { name: "Antigravity" },
       { name: "Terminal / CMD" },
     ],
   },
   {
     title: "Design & Development",
-    description: "Prinsip antarmuka, pemikiran desain, dan pemecahan masalah fungsional.",
+    description: "Prinsip antarmuka, pembuatan purwarupa desain, dan pemecahan masalah fungsional.",
     icon: Palette,
     skills: [
+      { name: "Figma" },
+      { name: "Google Stitch" },
       { name: "UI/UX Fundamentals" },
       { name: "Web Interface Design" },
       { name: "Problem Solving" },

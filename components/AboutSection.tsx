@@ -40,7 +40,7 @@ export default function AboutSection() {
               <div className="pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-4">
                 <div>
                   <span className="block text-[11px] font-mono uppercase tracking-wider text-[#7D929F]">Base Location</span>
-                  <span className="text-sm font-semibold text-[#F5F7FA]">Tasikmalaya, ID</span>
+                  <span className="text-sm font-semibold text-[#F5F7FA]">Bandung, ID</span>
                 </div>
                 <div>
                   <span className="block text-[11px] font-mono uppercase tracking-wider text-[#7D929F]">Degree</span>

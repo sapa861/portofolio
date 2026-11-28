@@ -4,15 +4,16 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Saparudin Buhori — Informatics Educator & Web Developer",
   description:
-    "Personal portfolio of Saparudin Buhori, an Informatics educator, software engineering teacher, and web development enthusiast based in Tasikmalaya, Indonesia.",
+    "Personal portfolio of Saparudin Buhori, an Informatics educator, software engineering teacher, and web development enthusiast based in Bandung, Indonesia.",
   keywords: [
     "Saparudin Buhori",
     "Informatics Educator",
     "Guru RPL",
     "Web Developer",
     "UI/UX Enthusiast",
-    "Tasikmalaya",
+    "Bandung",
     "Portfolio",
+    "SMK IT Al-Hidayah",
     "SMK Riyadlut Tauhid",
   ],
   authors: [{ name: "Saparudin Buhori" }],
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "https://saparudinbuhori.dev",
     title: "Saparudin Buhori — Informatics Educator & Web Developer",
     description:
-      "Personal portfolio of Saparudin Buhori, an Informatics educator, software engineering teacher, and web development enthusiast based in Tasikmalaya, Indonesia.",
+      "Personal portfolio of Saparudin Buhori, an Informatics educator, software engineering teacher, and web development enthusiast based in Bandung, Indonesia.",
     siteName: "Saparudin Buhori Portfolio",
   },
   icons: {

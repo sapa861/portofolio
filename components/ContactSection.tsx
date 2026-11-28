@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Mail, MapPin, ArrowUpRight, Copy, Check, Send } from "lucide-react";
-import { LinkedInIcon, InstagramIcon } from "./SocialIcons";
+import { LinkedInIcon, InstagramIcon, GitHubIcon } from "./SocialIcons";
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -98,7 +98,7 @@ export default function ContactSection() {
               {/* Location Badge */}
               <div className="flex items-center gap-2.5 text-xs text-[#B4C4CE]">
                 <MapPin className="w-4 h-4 text-[#42C8E5]" />
-                <span>Tasikmalaya, Jawa Barat, Indonesia</span>
+                <span>Bandung, Jawa Barat, Indonesia</span>
               </div>
             </div>
 
@@ -111,16 +111,39 @@ export default function ContactSection() {
           {/* Social Links & Professional Networks (5 cols) */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-4">
             
+            {/* GitHub Card */}
+            <a
+              href="https://github.com/sapa861"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-5 rounded-2xl bg-[#031E2C]/85 border border-white/10 hover:border-[#42C8E5]/50 transition-all duration-300 flex items-center justify-between group"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-11 h-11 rounded-xl bg-[#082A38] border border-white/10 flex items-center justify-center text-[#42C8E5] group-hover:scale-105 transition-transform">
+                  <GitHubIcon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-base font-bold text-[#F5F7FA] group-hover:text-[#42C8E5] transition-colors">
+                    GitHub
+                  </h4>
+                  <p className="text-xs text-[#7D929F] mt-0.5">
+                    @sapa861 — Repositories &amp; Code
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="w-5 h-5 text-[#7D929F] group-hover:text-[#42C8E5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            </a>
+
             {/* LinkedIn Card */}
             <a
               href="https://www.linkedin.com/in/saparudin-buhori-6248841a3"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-6 rounded-2xl bg-[#031E2C]/85 border border-white/10 hover:border-[#42C8E5]/50 transition-all duration-300 flex items-center justify-between group"
+              className="p-5 rounded-2xl bg-[#031E2C]/85 border border-white/10 hover:border-[#42C8E5]/50 transition-all duration-300 flex items-center justify-between group"
             >
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#082A38] border border-white/10 flex items-center justify-center text-[#42C8E5] group-hover:scale-105 transition-transform">
-                  <LinkedInIcon className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-xl bg-[#082A38] border border-white/10 flex items-center justify-center text-[#42C8E5] group-hover:scale-105 transition-transform">
+                  <LinkedInIcon className="w-5 h-5" />
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-[#F5F7FA] group-hover:text-[#42C8E5] transition-colors">
@@ -139,11 +162,11 @@ export default function ContactSection() {
               href="https://www.instagram.com/saparudin_buhori/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-6 rounded-2xl bg-[#031E2C]/85 border border-white/10 hover:border-[#42C8E5]/50 transition-all duration-300 flex items-center justify-between group"
+              className="p-5 rounded-2xl bg-[#031E2C]/85 border border-white/10 hover:border-[#42C8E5]/50 transition-all duration-300 flex items-center justify-between group"
             >
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#082A38] border border-white/10 flex items-center justify-center text-[#00A6B8] group-hover:scale-105 transition-transform">
-                  <InstagramIcon className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-xl bg-[#082A38] border border-white/10 flex items-center justify-center text-[#00A6B8] group-hover:scale-105 transition-transform">
+                  <InstagramIcon className="w-5 h-5" />
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-[#F5F7FA] group-hover:text-[#42C8E5] transition-colors">
@@ -158,7 +181,7 @@ export default function ContactSection() {
             </a>
 
             {/* Quick Note Card */}
-            <div className="p-6 rounded-2xl bg-[#082A38]/60 border border-white/5 space-y-2">
+            <div className="p-5 rounded-2xl bg-[#082A38]/60 border border-white/5 space-y-1.5">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#83D8E8]">
                 Discussion Topics
               </span>

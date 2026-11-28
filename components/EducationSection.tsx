@@ -75,16 +75,6 @@ export default function EducationSection() {
                   <div className="w-10 h-10 rounded-xl bg-[#082A38] border border-white/5 flex items-center justify-center text-[#42C8E5]">
                     <GraduationCap className="w-5 h-5" />
                   </div>
-                  <a
-                    href="https://maps.app.goo.gl/7NZWtA9axV9ibEyp8"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[#83D8E8] hover:text-[#42C8E5] transition-colors"
-                  >
-                    <MapPin className="w-3.5 h-3.5" />
-                    Lihat Lokasi
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
                 </div>
 
                 <div className="space-y-2 mb-6">
@@ -94,19 +84,9 @@ export default function EducationSection() {
                   <div className="text-lg font-semibold text-[#42C8E5]">
                     Sarjana Komputer (S.Kom)
                   </div>
-                  <p className="text-xs sm:text-sm text-[#B4C4CE]">
+                  <p className="text-xs sm:text-sm text-[#B4C4CE] leading-relaxed">
                     Program Studi Teknik Informatika — Mempelajari struktur data, algoritma, rekayasa perangkat lunak, dan arsitektur sistem.
                   </p>
-                </div>
-
-                <div className="mb-6 rounded-xl overflow-hidden border border-white/10">
-                  <iframe
-                    src="https://www.google.com/maps?q=Sekolah+Tinggi+Teknologi+Cipasung&output=embed"
-                    title="Lokasi Sekolah Tinggi Teknologi Cipasung"
-                    className="w-full h-40 sm:h-44 border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
                 </div>
               </div>
 

@@ -35,7 +35,7 @@ export default function HeroSection() {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00A6B8]"></span>
                 </span>
                 <MapPin className="w-3.5 h-3.5 text-[#7D929F]" />
-                Tasikmalaya, West Java, ID
+                Bandung, West Java, ID
               </span>
             </div>
 
@@ -190,7 +190,7 @@ export default function HeroSection() {
                     <span className="text-[#42C8E5]">●</span> Active Educator &amp; Builder
                   </p>
                   <p className="text-[10px] text-[#7D929F] mt-0.5">
-                    Tasikmalaya, Indonesia
+                    Bandung, Indonesia
                   </p>
                 </div>
 
