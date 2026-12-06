@@ -95,13 +95,50 @@ const EXPERIENCES: ExperienceItem[] = [
     location: "Tasikmalaya, Indonesia",
     isCurrent: false,
     mapUrl: "https://maps.app.goo.gl/3YB6hDKRcSKBJGNh6",
-    mediaHeading: "Dokumentasi Lokasi & Gedung:",
+    mediaHeading: "Dokumentasi Lokasi, Gedung & Aktivitas:",
     photo: {
       src: "/smk-riyadlut-tauhid.png",
       alt: "Foto gedung SMK Riyadlut Tauhid di Tasikmalaya",
       width: 994,
       height: 437,
     },
+    galleryPhotos: [
+      {
+        src: "/SMK Riyad/WhatsApp Image 2026-11-29 at 18.15.26.jpeg",
+        alt: "Apel pagi dan kegiatan pramuka siswa di halaman gedung SMK Riyadlut Tauhid",
+        title: "Apel Pagi & Kegiatan Pramuka",
+      },
+      {
+        src: "/SMK Riyad/WhatsApp Image 2026-11-29 at 18.15.26 (1).jpeg",
+        alt: "Barisan siswa berseragam pramuka di lapangan SMK Riyadlut Tauhid",
+        title: "Barisan Siswa Kegiatan Pramuka",
+      },
+      {
+        src: "/SMK Riyad/WhatsApp Image 2026-11-29 at 18.15.26 (2).jpeg",
+        alt: "Pelaksanaan Tes Kemampuan Akademik (TKA) kelas XII di lab komputer SMK Riyadlut Tauhid",
+        title: "Pelaksanaan TKA di Lab Komputer",
+      },
+      {
+        src: "/SMK Riyad/WhatsApp Image 2026-11-29 at 18.15.26 (3).jpeg",
+        alt: "Siswi mengikuti praktik dan ujian di laboratorium komputer SMK Riyadlut Tauhid",
+        title: "Praktikum Siswa di Lab Komputer",
+      },
+      {
+        src: "/SMK Riyad/WhatsApp Image 2026-11-29 at 18.15.26 (4).jpeg",
+        alt: "Suasana asesmen berbasis komputer dengan proyektor di lab komputer SMK Riyadlut Tauhid",
+        title: "Asesmen Berbasis Komputer",
+      },
+      {
+        src: "/SMK Riyad/WhatsApp Image 2026-11-29 at 18.15.26 (5).jpeg",
+        alt: "Kebersamaan siswi di aula sekolah SMK Riyadlut Tauhid",
+        title: "Kebersamaan Siswi di Aula",
+      },
+      {
+        src: "/SMK Riyad/WhatsApp Image 2026-11-29 at 18.15.26 (6).jpeg",
+        alt: "Kebersamaan siswa di aula sekolah SMK Riyadlut Tauhid",
+        title: "Kebersamaan Siswa di Aula",
+      },
+    ],
     description:
       "Mengajar dan membimbing siswa dalam bidang Rekayasa Perangkat Lunak, khususnya pada materi pemrograman dasar, pengembangan web, basis data, dan teknologi informasi.",
     responsibilities: [
@@ -286,24 +323,18 @@ export default function ExperienceSection() {
                         {exp.mediaHeading ?? "Dokumentasi Lokasi & Gedung:"}
                       </h4>
 
-                      {/* If experience has extra media (like SMK IT Al-Hidayah with photos & video) */}
-                      {hasExtraMedia ? (
-                        <div className="space-y-6">
-                          
-                          {/* Top Row: Balanced Side-by-Side Showcase (Gedung & Video) */}
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-                            
-                            {/* Card 1: Building & Campus Photo */}
-                            {exp.photo && (
-                              <div className="flex flex-col h-full">
-                                <div className="flex items-center justify-between mb-2">
-                                  <span className="text-xs font-mono text-[#83D8E8] flex items-center gap-1.5">
-                                    <ImageIcon className="w-3.5 h-3.5 text-[#42C8E5]" />
-                                    Gedung &amp; Kampus Sekolah
-                                  </span>
-                                  <span className="text-[11px] font-mono text-[#7D929F]">Klik untuk perbesar</span>
-                                </div>
+                      {/* If experience has extra media (photos & optional video) */}
+                      {hasExtraMedia ? (() => {
+                        const hasVideo = Boolean(exp.galleryVideos && exp.galleryVideos.length > 0);
+                        const photos = exp.galleryPhotos ?? [];
+                        const useFourCols = !hasVideo && photos.length > 6;
 
+                        return (
+                          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            
+                            {/* Left Column: Building & Campus Photo */}
+                            {exp.photo && (
+                              <div className="lg:col-span-5 flex flex-col">
                                 <button
                                   type="button"
                                   onClick={() => setActiveModalImage({
@@ -311,121 +342,116 @@ export default function ExperienceSection() {
                                     title: `Gedung ${exp.organization}`,
                                     alt: exp.photo!.alt,
                                   })}
-                                  className="relative flex-1 w-full aspect-video sm:aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-[#082A38] group/photo shadow-lg hover:border-[#42C8E5]/50 transition-all text-left focus:outline-none focus:ring-2 focus:ring-[#42C8E5]/50 block"
+                                  className="relative flex-1 w-full min-h-[240px] lg:min-h-full rounded-2xl overflow-hidden border border-white/10 bg-[#082A38] group/photo shadow-lg hover:border-[#42C8E5]/50 transition-all text-left focus:outline-none focus:ring-2 focus:ring-[#42C8E5]/50 block"
                                 >
                                   <Image
                                     src={exp.photo.src}
                                     alt={exp.photo.alt}
                                     fill
                                     priority={exp.photo.priority}
-                                    sizes="(max-width: 768px) 100vw, 600px"
+                                    sizes="(max-width: 1024px) 100vw, 450px"
                                     className="object-cover group-hover/photo:scale-105 transition-transform duration-500"
                                   />
                                   <div className="absolute inset-0 bg-gradient-to-t from-[#031E2C] via-transparent to-transparent opacity-85" />
                                   
                                   {/* Hover Zoom Icon */}
                                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/photo:opacity-100 transition-opacity bg-black/30">
-                                    <div className="p-2 rounded-full bg-[#031E2C]/90 border border-[#42C8E5]/50 text-[#42C8E5] shadow-lg backdrop-blur-sm">
+                                    <div className="p-2.5 rounded-full bg-[#031E2C]/90 border border-[#42C8E5]/50 text-[#42C8E5] shadow-lg backdrop-blur-sm">
                                       <Maximize2 className="w-4 h-4" />
                                     </div>
                                   </div>
 
-                                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
                                     <span className="text-xs font-mono text-[#F5F7FA] font-medium drop-shadow-md">
                                       Gedung {exp.organization}
                                     </span>
-                                    <span className="text-[10px] font-mono text-[#83D8E8] bg-[#002B3A]/90 px-2 py-0.5 rounded border border-white/10">
-                                      Bandung Barat
-                                    </span>
+                                    {exp.location && (
+                                      <span className="text-[10px] font-mono text-[#83D8E8] bg-[#002B3A]/90 px-2 py-0.5 rounded border border-white/10 shrink-0">
+                                        {exp.location.split(",")[0]}
+                                      </span>
+                                    )}
                                   </div>
                                 </button>
                               </div>
                             )}
 
-                            {/* Card 2: School Documentation Video */}
-                            {exp.galleryVideos && exp.galleryVideos.length > 0 && (
-                              <div className="flex flex-col h-full">
-                                <div className="flex items-center justify-between mb-2">
-                                  <span className="text-xs font-mono text-[#83D8E8] flex items-center gap-1.5">
-                                    <Video className="w-3.5 h-3.5 text-[#42C8E5]" />
-                                    {exp.galleryVideos[0].title}
-                                  </span>
-                                  <span className="text-[10px] font-mono text-[#42C8E5] bg-[#42C8E5]/10 px-2 py-0.5 rounded border border-[#42C8E5]/20 flex items-center gap-1">
-                                    <Play className="w-2.5 h-2.5 fill-[#42C8E5]" /> Momen Seru di Kelas
-                                  </span>
-                                </div>
+                            {/* Right Column: Compact 2-Row Media Grid (Photos & Optional Video) */}
+                            <div className="lg:col-span-7 flex flex-col">
+                              <div className={`grid gap-3 flex-1 ${
+                                useFourCols
+                                  ? "grid-cols-2 sm:grid-cols-4"
+                                  : "grid-cols-2 sm:grid-cols-3"
+                              }`}>
+                                
+                                {/* Video Card (spans 2 columns in 3-col grid) */}
+                                {hasVideo && exp.galleryVideos && (
+                                  <div className="col-span-2 relative h-40 sm:h-44 rounded-xl overflow-hidden border border-[#42C8E5]/30 bg-black shadow-md group/video">
+                                    <video
+                                      controls
+                                      playsInline
+                                      preload="metadata"
+                                      poster={exp.galleryVideos[0].poster}
+                                      className="w-full h-full object-cover bg-black"
+                                    >
+                                      <source src={exp.galleryVideos[0].src} type="video/mp4" />
+                                      Browser Anda tidak mendukung pemutaran video HTML5.
+                                    </video>
+                                    <div className="pointer-events-none absolute top-2 left-2">
+                                      <span className="text-[10px] font-mono text-[#F5F7FA] bg-[#031E2C]/85 px-2 py-0.5 rounded border border-[#42C8E5]/30 inline-flex items-center gap-1 backdrop-blur-sm">
+                                        <Play className="w-2.5 h-2.5 fill-[#42C8E5] text-[#42C8E5]" />
+                                        {exp.galleryVideos[0].title}
+                                      </span>
+                                    </div>
+                                  </div>
+                                )}
 
-                                <div className="relative flex-1 w-full aspect-video sm:aspect-[16/10] rounded-2xl overflow-hidden border border-[#42C8E5]/30 bg-black shadow-lg">
-                                  <video
-                                    controls
-                                    playsInline
-                                    preload="metadata"
-                                    poster={exp.galleryVideos[0].poster}
-                                    className="w-full h-full object-cover bg-black"
-                                  >
-                                    <source src={exp.galleryVideos[0].src} type="video/mp4" />
-                                    Browser Anda tidak mendukung pemutaran video HTML5.
-                                  </video>
-                                </div>
-                              </div>
-                            )}
-
-                          </div>
-
-                          {/* Bottom Row: 4 Photo Frames Full Width */}
-                          {exp.galleryPhotos && exp.galleryPhotos.length > 0 && (
-                            <div className="pt-2">
-                              <div className="flex items-center justify-between mb-3">
-                                <span className="text-xs font-mono text-[#83D8E8] flex items-center gap-1.5">
-                                  <ImageIcon className="w-3.5 h-3.5 text-[#42C8E5]" />
-                                  Dokumentasi Praktikum &amp; Pembelajaran
-                                </span>
-                                <span className="text-[11px] font-mono text-[#7D929F]">
-                                  {exp.galleryPhotos.length} Foto Dokumentasi
-                                </span>
-                              </div>
-
-                              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                                {exp.galleryPhotos.map((photo, pIdx) => (
-                                  <button
-                                    key={pIdx}
-                                    type="button"
-                                    onClick={() => setActiveModalImage({
-                                      src: photo.src,
-                                      title: photo.title,
-                                      alt: photo.alt,
-                                    })}
-                                    className="group/thumb relative aspect-[4/3] rounded-xl overflow-hidden border border-white/10 hover:border-[#42C8E5]/60 transition-all duration-300 bg-[#082A38] focus:outline-none focus:ring-2 focus:ring-[#42C8E5]/50 shadow-md text-left block"
-                                  >
-                                    <Image
-                                      src={photo.src}
-                                      alt={photo.alt}
-                                      fill
-                                      sizes="(max-width: 768px) 50vw, 280px"
-                                      className="object-cover group-hover/thumb:scale-105 transition-transform duration-300"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-75 group-hover/thumb:opacity-90 transition-opacity" />
-                                    
-                                    {/* Hover Zoom Icon */}
-                                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/thumb:opacity-100 transition-opacity bg-black/25">
-                                      <div className="p-1.5 rounded-full bg-[#031E2C]/90 text-[#42C8E5] border border-[#42C8E5]/40 shadow-sm">
-                                        <Maximize2 className="w-3.5 h-3.5" />
+                                {/* Photo Cards */}
+                                {photos.map((photo, pIdx) => {
+                                  const isWideLead = useFourCols && pIdx === 0;
+                                  return (
+                                    <button
+                                      key={pIdx}
+                                      type="button"
+                                      onClick={() => setActiveModalImage({
+                                        src: photo.src,
+                                        title: photo.title,
+                                        alt: photo.alt,
+                                      })}
+                                      className={`group/thumb relative h-36 sm:h-44 rounded-xl overflow-hidden border border-white/10 hover:border-[#42C8E5]/60 transition-all duration-300 bg-[#082A38] focus:outline-none focus:ring-2 focus:ring-[#42C8E5]/50 shadow-md text-left block ${
+                                        isWideLead ? "col-span-2" : ""
+                                      }`}
+                                    >
+                                      <Image
+                                        src={photo.src}
+                                        alt={photo.alt}
+                                        fill
+                                        sizes="(max-width: 768px) 50vw, 240px"
+                                        className="object-cover group-hover/thumb:scale-105 transition-transform duration-300"
+                                      />
+                                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-75 group-hover/thumb:opacity-90 transition-opacity" />
+                                      
+                                      {/* Hover Zoom Icon */}
+                                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/thumb:opacity-100 transition-opacity bg-black/25">
+                                        <div className="p-1.5 rounded-full bg-[#031E2C]/90 text-[#42C8E5] border border-[#42C8E5]/40 shadow-sm">
+                                          <Maximize2 className="w-3.5 h-3.5" />
+                                        </div>
                                       </div>
-                                    </div>
 
-                                    <div className="absolute bottom-2 left-2 right-2">
-                                      <p className="text-[11px] font-medium text-white truncate drop-shadow-sm">
-                                        {photo.title}
-                                      </p>
-                                    </div>
-                                  </button>
-                                ))}
+                                      <div className="absolute bottom-2 left-2 right-2">
+                                        <p className="text-[11px] font-medium text-white truncate drop-shadow-sm">
+                                          {photo.title}
+                                        </p>
+                                      </div>
+                                    </button>
+                                  );
+                                })}
+
                               </div>
                             </div>
-                          )}
 
-                        </div>
-                      ) : (
+                          </div>
+                        );
+                      })() : (
                         /* Standard Single Photo Display (for experiences with only 1 building photo) */
                         exp.photo && (
                           <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#082A38] max-w-lg w-full group/photo shadow-xl relative">
