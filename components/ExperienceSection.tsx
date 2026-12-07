@@ -253,229 +253,320 @@ export default function ExperienceSection() {
 
                 {/* Experience Card */}
                 <div className="p-6 sm:p-8 rounded-2xl bg-[#031E2C]/80 border border-white/10 hover:border-[#42C8E5]/40 transition-all duration-300 backdrop-blur-sm">
-                  
-                  {/* Meta Header */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="text-sm sm:text-base font-bold tracking-wide text-[#42C8E5]">
-                        {exp.organization}
-                      </span>
-                      {exp.location && (
-                        exp.mapUrl ? (
-                          <a
-                            href={exp.mapUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Lihat lokasi di Google Maps"
-                            className="inline-flex items-center gap-1.5 text-xs text-[#7D929F] hover:text-[#42C8E5] transition-colors"
-                          >
-                            <MapPin className="w-3.5 h-3.5 text-[#42C8E5]" />
-                            <span>{exp.location}</span>
-                          </a>
-                        ) : (
-                          <span className="inline-flex items-center gap-1.5 text-xs text-[#7D929F]">
-                            <MapPin className="w-3.5 h-3.5 text-[#7D929F]" />
-                            {exp.location}
-                          </span>
-                        )
-                      )}
-                    </div>
-
-                    <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#83D8E8] bg-[#082A38] px-3 py-1 rounded-md border border-white/5">
-                      <Calendar className="w-3.5 h-3.5 text-[#42C8E5]" />
-                      <span>{exp.period}</span>
-                    </div>
-                  </div>
-
-                  {/* Role Title */}
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#F5F7FA] tracking-tight mb-3">
-                    {exp.role}
-                  </h3>
-
-                  {/* Main Description */}
-                  <p className="text-sm sm:text-base leading-relaxed text-[#B4C4CE] mb-4">
-                    {exp.description}
-                  </p>
-
-                  {/* Specific Responsibilities (if any) */}
-                  {exp.responsibilities && exp.responsibilities.length > 0 && (
-                    <div className="mt-5 pt-5 border-t border-white/10">
-                      <h4 className="text-xs font-mono uppercase tracking-wider text-[#83D8E8] mb-3 flex items-center gap-2 font-semibold">
-                        <Briefcase className="w-3.5 h-3.5 text-[#42C8E5]" />
-                        Tanggung Jawab &amp; Lingkup Pembelajaran:
-                      </h4>
-                      <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                        {exp.responsibilities.map((resp, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#B4C4CE]">
-                            <CheckCircle className="w-4 h-4 text-[#00A6B8] shrink-0 mt-0.5" />
-                            <span>{resp}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* Media Section: Photos and Videos */}
-                  {(exp.photo || hasExtraMedia) && (
-                    <div className="mt-6 pt-5 border-t border-white/10">
-                      <h4 className="text-xs font-mono uppercase tracking-wider text-[#83D8E8] flex items-center gap-2 font-semibold mb-4">
-                        <MapPin className="w-3.5 h-3.5 text-[#42C8E5]" />
-                        {exp.mediaHeading ?? "Dokumentasi Lokasi & Gedung:"}
-                      </h4>
-
-                      {/* If experience has extra media (photos & optional video) */}
-                      {hasExtraMedia ? (() => {
-                        const hasVideo = Boolean(exp.galleryVideos && exp.galleryVideos.length > 0);
-                        const photos = exp.galleryPhotos ?? [];
-                        const useFourCols = !hasVideo && photos.length > 6;
-
-                        return (
-                          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                            
-                            {/* Left Column: Building & Campus Photo */}
-                            {exp.photo && (
-                              <div className="lg:col-span-5 flex flex-col">
-                                <button
-                                  type="button"
-                                  onClick={() => setActiveModalImage({
-                                    src: exp.photo!.src,
-                                    title: `Gedung ${exp.organization}`,
-                                    alt: exp.photo!.alt,
-                                  })}
-                                  className="relative flex-1 w-full min-h-[240px] lg:min-h-full rounded-2xl overflow-hidden border border-white/10 bg-[#082A38] group/photo shadow-lg hover:border-[#42C8E5]/50 transition-all text-left focus:outline-none focus:ring-2 focus:ring-[#42C8E5]/50 block"
+                  {!hasExtraMedia && (!exp.responsibilities || exp.responsibilities.length === 0) && exp.photo ? (
+                    /* Compact 2-Column Split Card (for single-photo experiences like Linxbrain & SMK Galunggung) */
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                      <div className="lg:col-span-7">
+                        {/* Meta Header */}
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <span className="text-sm sm:text-base font-bold tracking-wide text-[#42C8E5]">
+                              {exp.organization}
+                            </span>
+                            {exp.location && (
+                              exp.mapUrl ? (
+                                <a
+                                  href={exp.mapUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  title="Lihat lokasi di Google Maps"
+                                  className="inline-flex items-center gap-1.5 text-xs text-[#7D929F] hover:text-[#42C8E5] transition-colors"
                                 >
-                                  <Image
-                                    src={exp.photo.src}
-                                    alt={exp.photo.alt}
-                                    fill
-                                    priority={exp.photo.priority}
-                                    sizes="(max-width: 1024px) 100vw, 450px"
-                                    className="object-cover group-hover/photo:scale-105 transition-transform duration-500"
-                                  />
-                                  <div className="absolute inset-0 bg-gradient-to-t from-[#031E2C] via-transparent to-transparent opacity-85" />
-                                  
-                                  {/* Hover Zoom Icon */}
-                                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/photo:opacity-100 transition-opacity bg-black/30">
-                                    <div className="p-2.5 rounded-full bg-[#031E2C]/90 border border-[#42C8E5]/50 text-[#42C8E5] shadow-lg backdrop-blur-sm">
-                                      <Maximize2 className="w-4 h-4" />
-                                    </div>
-                                  </div>
-
-                                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-                                    <span className="text-xs font-mono text-[#F5F7FA] font-medium drop-shadow-md">
-                                      Gedung {exp.organization}
-                                    </span>
-                                    {exp.location && (
-                                      <span className="text-[10px] font-mono text-[#83D8E8] bg-[#002B3A]/90 px-2 py-0.5 rounded border border-white/10 shrink-0">
-                                        {exp.location.split(",")[0]}
-                                      </span>
-                                    )}
-                                  </div>
-                                </button>
-                              </div>
+                                  <MapPin className="w-3.5 h-3.5 text-[#42C8E5]" />
+                                  <span>{exp.location}</span>
+                                </a>
+                              ) : (
+                                <span className="inline-flex items-center gap-1.5 text-xs text-[#7D929F]">
+                                  <MapPin className="w-3.5 h-3.5 text-[#7D929F]" />
+                                  {exp.location}
+                                </span>
+                              )
                             )}
+                          </div>
 
-                            {/* Right Column: Compact 2-Row Media Grid (Photos & Optional Video) */}
-                            <div className="lg:col-span-7 flex flex-col">
-                              <div className={`grid gap-3 flex-1 ${
-                                useFourCols
-                                  ? "grid-cols-2 sm:grid-cols-4"
-                                  : "grid-cols-2 sm:grid-cols-3"
-                              }`}>
+                          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#83D8E8] bg-[#082A38] px-3 py-1 rounded-md border border-white/5">
+                            <Calendar className="w-3.5 h-3.5 text-[#42C8E5]" />
+                            <span>{exp.period}</span>
+                          </div>
+                        </div>
+
+                        {/* Role Title */}
+                        <h3 className="text-xl sm:text-2xl font-bold text-[#F5F7FA] tracking-tight mb-3">
+                          {exp.role}
+                        </h3>
+
+                        {/* Main Description */}
+                        <p className="text-sm sm:text-base leading-relaxed text-[#B4C4CE]">
+                          {exp.description}
+                        </p>
+                      </div>
+
+                      {/* Right Column: Building Photo */}
+                      <div className="lg:col-span-5">
+                        <button
+                          type="button"
+                          onClick={() => setActiveModalImage({
+                            src: exp.photo!.src,
+                            title: `Gedung ${exp.organization}`,
+                            alt: exp.photo!.alt,
+                          })}
+                          className="relative w-full h-48 sm:h-52 rounded-2xl overflow-hidden border border-white/10 bg-[#082A38] group/photo shadow-lg hover:border-[#42C8E5]/50 transition-all text-left focus:outline-none focus:ring-2 focus:ring-[#42C8E5]/50 block"
+                        >
+                          <Image
+                            src={exp.photo.src}
+                            alt={exp.photo.alt}
+                            fill
+                            priority={exp.photo.priority}
+                            sizes="(max-width: 1024px) 100vw, 420px"
+                            className="object-cover group-hover/photo:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#031E2C] via-transparent to-transparent opacity-85" />
+
+                          {/* Hover Zoom Icon */}
+                          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/photo:opacity-100 transition-opacity bg-black/30">
+                            <div className="p-2.5 rounded-full bg-[#031E2C]/90 border border-[#42C8E5]/50 text-[#42C8E5] shadow-lg backdrop-blur-sm">
+                              <Maximize2 className="w-4 h-4" />
+                            </div>
+                          </div>
+
+                          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                            <span className="text-xs font-mono text-[#F5F7FA] font-medium drop-shadow-md">
+                              Gedung {exp.organization}
+                            </span>
+                            {exp.location && (
+                              <span className="text-[10px] font-mono text-[#83D8E8] bg-[#002B3A]/90 px-2 py-0.5 rounded border border-white/10 shrink-0">
+                                {exp.location.split(",")[0]}
+                              </span>
+                            )}
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      {/* Meta Header */}
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="text-sm sm:text-base font-bold tracking-wide text-[#42C8E5]">
+                            {exp.organization}
+                          </span>
+                          {exp.location && (
+                            exp.mapUrl ? (
+                              <a
+                                href={exp.mapUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title="Lihat lokasi di Google Maps"
+                                className="inline-flex items-center gap-1.5 text-xs text-[#7D929F] hover:text-[#42C8E5] transition-colors"
+                              >
+                                <MapPin className="w-3.5 h-3.5 text-[#42C8E5]" />
+                                <span>{exp.location}</span>
+                              </a>
+                            ) : (
+                              <span className="inline-flex items-center gap-1.5 text-xs text-[#7D929F]">
+                                <MapPin className="w-3.5 h-3.5 text-[#7D929F]" />
+                                {exp.location}
+                              </span>
+                            )
+                          )}
+                        </div>
+
+                        <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#83D8E8] bg-[#082A38] px-3 py-1 rounded-md border border-white/5">
+                          <Calendar className="w-3.5 h-3.5 text-[#42C8E5]" />
+                          <span>{exp.period}</span>
+                        </div>
+                      </div>
+
+                      {/* Role Title */}
+                      <h3 className="text-xl sm:text-2xl font-bold text-[#F5F7FA] tracking-tight mb-3">
+                        {exp.role}
+                      </h3>
+
+                      {/* Main Description */}
+                      <p className="text-sm sm:text-base leading-relaxed text-[#B4C4CE] mb-4">
+                        {exp.description}
+                      </p>
+
+                      {/* Specific Responsibilities (if any) */}
+                      {exp.responsibilities && exp.responsibilities.length > 0 && (
+                        <div className="mt-5 pt-5 border-t border-white/10">
+                          <h4 className="text-xs font-mono uppercase tracking-wider text-[#83D8E8] mb-3 flex items-center gap-2 font-semibold">
+                            <Briefcase className="w-3.5 h-3.5 text-[#42C8E5]" />
+                            Tanggung Jawab &amp; Lingkup Pembelajaran:
+                          </h4>
+                          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            {exp.responsibilities.map((resp, i) => (
+                              <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#B4C4CE]">
+                                <CheckCircle className="w-4 h-4 text-[#00A6B8] shrink-0 mt-0.5" />
+                                <span>{resp}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {/* Media Section: Photos and Videos */}
+                      {(exp.photo || hasExtraMedia) && (
+                        <div className="mt-6 pt-5 border-t border-white/10">
+                          <h4 className="text-xs font-mono uppercase tracking-wider text-[#83D8E8] flex items-center gap-2 font-semibold mb-4">
+                            <MapPin className="w-3.5 h-3.5 text-[#42C8E5]" />
+                            {exp.mediaHeading ?? "Dokumentasi Lokasi & Gedung:"}
+                          </h4>
+
+                          {/* If experience has extra media (photos & optional video) */}
+                          {hasExtraMedia ? (() => {
+                            const hasVideo = Boolean(exp.galleryVideos && exp.galleryVideos.length > 0);
+                            const photos = exp.galleryPhotos ?? [];
+                            const useFourCols = !hasVideo && photos.length > 6;
+
+                            return (
+                              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                                 
-                                {/* Video Card (spans 2 columns in 3-col grid) */}
-                                {hasVideo && exp.galleryVideos && (
-                                  <div className="col-span-2 relative h-40 sm:h-44 rounded-xl overflow-hidden border border-[#42C8E5]/30 bg-black shadow-md group/video">
-                                    <video
-                                      controls
-                                      playsInline
-                                      preload="metadata"
-                                      poster={exp.galleryVideos[0].poster}
-                                      className="w-full h-full object-cover bg-black"
-                                    >
-                                      <source src={exp.galleryVideos[0].src} type="video/mp4" />
-                                      Browser Anda tidak mendukung pemutaran video HTML5.
-                                    </video>
-                                    <div className="pointer-events-none absolute top-2 left-2">
-                                      <span className="text-[10px] font-mono text-[#F5F7FA] bg-[#031E2C]/85 px-2 py-0.5 rounded border border-[#42C8E5]/30 inline-flex items-center gap-1 backdrop-blur-sm">
-                                        <Play className="w-2.5 h-2.5 fill-[#42C8E5] text-[#42C8E5]" />
-                                        {exp.galleryVideos[0].title}
-                                      </span>
-                                    </div>
-                                  </div>
-                                )}
-
-                                {/* Photo Cards */}
-                                {photos.map((photo, pIdx) => {
-                                  const isWideLead = useFourCols && pIdx === 0;
-                                  return (
+                                {/* Left Column: Building & Campus Photo */}
+                                {exp.photo && (
+                                  <div className="lg:col-span-5 flex flex-col">
                                     <button
-                                      key={pIdx}
                                       type="button"
                                       onClick={() => setActiveModalImage({
-                                        src: photo.src,
-                                        title: photo.title,
-                                        alt: photo.alt,
+                                        src: exp.photo!.src,
+                                        title: `Gedung ${exp.organization}`,
+                                        alt: exp.photo!.alt,
                                       })}
-                                      className={`group/thumb relative h-36 sm:h-44 rounded-xl overflow-hidden border border-white/10 hover:border-[#42C8E5]/60 transition-all duration-300 bg-[#082A38] focus:outline-none focus:ring-2 focus:ring-[#42C8E5]/50 shadow-md text-left block ${
-                                        isWideLead ? "col-span-2" : ""
-                                      }`}
+                                      className="relative flex-1 w-full min-h-[240px] lg:min-h-full rounded-2xl overflow-hidden border border-white/10 bg-[#082A38] group/photo shadow-lg hover:border-[#42C8E5]/50 transition-all text-left focus:outline-none focus:ring-2 focus:ring-[#42C8E5]/50 block"
                                     >
                                       <Image
-                                        src={photo.src}
-                                        alt={photo.alt}
+                                        src={exp.photo.src}
+                                        alt={exp.photo.alt}
                                         fill
-                                        sizes="(max-width: 768px) 50vw, 240px"
-                                        className="object-cover group-hover/thumb:scale-105 transition-transform duration-300"
+                                        priority={exp.photo.priority}
+                                        sizes="(max-width: 1024px) 100vw, 450px"
+                                        className="object-cover group-hover/photo:scale-105 transition-transform duration-500"
                                       />
-                                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-75 group-hover/thumb:opacity-90 transition-opacity" />
+                                      <div className="absolute inset-0 bg-gradient-to-t from-[#031E2C] via-transparent to-transparent opacity-85" />
                                       
                                       {/* Hover Zoom Icon */}
-                                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/thumb:opacity-100 transition-opacity bg-black/25">
-                                        <div className="p-1.5 rounded-full bg-[#031E2C]/90 text-[#42C8E5] border border-[#42C8E5]/40 shadow-sm">
-                                          <Maximize2 className="w-3.5 h-3.5" />
+                                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/photo:opacity-100 transition-opacity bg-black/30">
+                                        <div className="p-2.5 rounded-full bg-[#031E2C]/90 border border-[#42C8E5]/50 text-[#42C8E5] shadow-lg backdrop-blur-sm">
+                                          <Maximize2 className="w-4 h-4" />
                                         </div>
                                       </div>
 
-                                      <div className="absolute bottom-2 left-2 right-2">
-                                        <p className="text-[11px] font-medium text-white truncate drop-shadow-sm">
-                                          {photo.title}
-                                        </p>
+                                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                                        <span className="text-xs font-mono text-[#F5F7FA] font-medium drop-shadow-md">
+                                          Gedung {exp.organization}
+                                        </span>
+                                        {exp.location && (
+                                          <span className="text-[10px] font-mono text-[#83D8E8] bg-[#002B3A]/90 px-2 py-0.5 rounded border border-white/10 shrink-0">
+                                            {exp.location.split(",")[0]}
+                                          </span>
+                                        )}
                                       </div>
                                     </button>
-                                  );
-                                })}
+                                  </div>
+                                )}
+
+                                {/* Right Column: Compact 2-Row Media Grid (Photos & Optional Video) */}
+                                <div className="lg:col-span-7 flex flex-col">
+                                  <div className={`grid gap-3 flex-1 ${
+                                    useFourCols
+                                      ? "grid-cols-2 sm:grid-cols-4"
+                                      : "grid-cols-2 sm:grid-cols-3"
+                                  }`}>
+                                    
+                                    {/* Video Card (spans 2 columns in 3-col grid) */}
+                                    {hasVideo && exp.galleryVideos && (
+                                      <div className="col-span-2 relative h-40 sm:h-44 rounded-xl overflow-hidden border border-[#42C8E5]/30 bg-black shadow-md group/video">
+                                        <video
+                                          controls
+                                          playsInline
+                                          preload="metadata"
+                                          poster={exp.galleryVideos[0].poster}
+                                          className="w-full h-full object-cover bg-black"
+                                        >
+                                          <source src={exp.galleryVideos[0].src} type="video/mp4" />
+                                          Browser Anda tidak mendukung pemutaran video HTML5.
+                                        </video>
+                                        <div className="pointer-events-none absolute top-2 left-2">
+                                          <span className="text-[10px] font-mono text-[#F5F7FA] bg-[#031E2C]/85 px-2 py-0.5 rounded border border-[#42C8E5]/30 inline-flex items-center gap-1 backdrop-blur-sm">
+                                            <Play className="w-2.5 h-2.5 fill-[#42C8E5] text-[#42C8E5]" />
+                                            {exp.galleryVideos[0].title}
+                                          </span>
+                                        </div>
+                                      </div>
+                                    )}
+
+                                    {/* Photo Cards */}
+                                    {photos.map((photo, pIdx) => {
+                                      const isWideLead = useFourCols && pIdx === 0;
+                                      return (
+                                        <button
+                                          key={pIdx}
+                                          type="button"
+                                          onClick={() => setActiveModalImage({
+                                            src: photo.src,
+                                            title: photo.title,
+                                            alt: photo.alt,
+                                          })}
+                                          className={`group/thumb relative h-36 sm:h-44 rounded-xl overflow-hidden border border-white/10 hover:border-[#42C8E5]/60 transition-all duration-300 bg-[#082A38] focus:outline-none focus:ring-2 focus:ring-[#42C8E5]/50 shadow-md text-left block ${
+                                            isWideLead ? "col-span-2" : ""
+                                          }`}
+                                        >
+                                          <Image
+                                            src={photo.src}
+                                            alt={photo.alt}
+                                            fill
+                                            sizes="(max-width: 768px) 50vw, 240px"
+                                            className="object-cover group-hover/thumb:scale-105 transition-transform duration-300"
+                                          />
+                                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-75 group-hover/thumb:opacity-90 transition-opacity" />
+                                          
+                                          {/* Hover Zoom Icon */}
+                                          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/thumb:opacity-100 transition-opacity bg-black/25">
+                                            <div className="p-1.5 rounded-full bg-[#031E2C]/90 text-[#42C8E5] border border-[#42C8E5]/40 shadow-sm">
+                                              <Maximize2 className="w-3.5 h-3.5" />
+                                            </div>
+                                          </div>
+
+                                          <div className="absolute bottom-2 left-2 right-2">
+                                            <p className="text-[11px] font-medium text-white truncate drop-shadow-sm">
+                                              {photo.title}
+                                            </p>
+                                          </div>
+                                        </button>
+                                      );
+                                    })}
+
+                                  </div>
+                                </div>
 
                               </div>
-                            </div>
-
-                          </div>
-                        );
-                      })() : (
-                        /* Standard Single Photo Display (for experiences with only 1 building photo) */
-                        exp.photo && (
-                          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#082A38] max-w-lg w-full group/photo shadow-xl relative">
-                            <Image
-                              src={exp.photo.src}
-                              alt={exp.photo.alt}
-                              width={exp.photo.width}
-                              height={exp.photo.height}
-                              priority={exp.photo.priority}
-                              sizes="(max-width: 768px) 100vw, 512px"
-                              className="block w-full h-52 sm:h-60 object-cover group-hover/photo:scale-105 transition-transform duration-500"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#031E2C] via-transparent to-transparent opacity-80" />
-                            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                              <span className="text-xs font-mono text-[#F5F7FA] font-medium">
-                                Gedung {exp.organization}
-                              </span>
-                            </div>
-                          </div>
-                        )
+                            );
+                          })() : (
+                            /* Standard Single Photo Display (for experiences with responsibilities & 1 building photo) */
+                            exp.photo && (
+                              <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#082A38] max-w-lg w-full group/photo shadow-xl relative">
+                                <Image
+                                  src={exp.photo.src}
+                                  alt={exp.photo.alt}
+                                  width={exp.photo.width}
+                                  height={exp.photo.height}
+                                  priority={exp.photo.priority}
+                                  sizes="(max-width: 768px) 100vw, 512px"
+                                  className="block w-full h-52 sm:h-60 object-cover group-hover/photo:scale-105 transition-transform duration-500"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#031E2C] via-transparent to-transparent opacity-80" />
+                                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                                  <span className="text-xs font-mono text-[#F5F7FA] font-medium">
+                                    Gedung {exp.organization}
+                                  </span>
+                                </div>
+                              </div>
+                            )
+                          )}
+                        </div>
                       )}
-                    </div>
+                    </>
                   )}
-
                 </div>
               </div>
             );

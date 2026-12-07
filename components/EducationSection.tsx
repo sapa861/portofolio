@@ -8,12 +8,12 @@ interface Certificate {
 
 const CERTIFICATES: Certificate[] = [
   {
-    title: "Sertifikat Kelas Belajar Bootstrap CSS Framework",
-    field: "Front-End UI Framework",
+    title: "Sertifikat Kelas Belajar Tailwind CSS",
+    field: "Utility-First CSS Framework",
   },
   {
-    title: "Sertifikat Kelas Belajar Menggunakan Terminal atau CMD untuk Development",
-    field: "CLI & Developer Workflow",
+    title: "Sertifikat Kelas Belajar Laravel 11",
+    field: "Full-Stack PHP Web Framework",
   },
   {
     title: "Sertifikat Kelas Belajar JavaScript",
@@ -24,8 +24,8 @@ const CERTIFICATES: Certificate[] = [
     field: "Backend Web Development",
   },
   {
-    title: "Sertifikat Kelas Mengenal Pemrograman Komputer",
-    field: "Computer Science Fundamentals",
+    title: "Sertifikat Kelas Belajar React",
+    field: "Modern Front-End Library",
   },
 ];
 
@@ -118,7 +118,7 @@ export default function EducationSection() {
             </div>
 
             <p className="text-xs sm:text-sm text-[#B4C4CE] mb-6 leading-relaxed">
-              Program pelatihan tersertifikasi untuk memperdalam pemrograman dasar, framework antarmuka, alur kerja terminal pengembang, dan bahasa web server.
+              Program pelatihan tersertifikasi untuk memperdalam pemrograman web modern, framework CSS &amp; React, serta pengembangan aplikasi backend dengan PHP dan Laravel.
             </p>
 
             {/* Certifications List */}
